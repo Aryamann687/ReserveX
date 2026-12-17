@@ -6,6 +6,7 @@ import {
   updateResource,
   deactivateResource,
 } from "../controllers/resourceController.js";
+import { getSlots } from "../controllers/bookingController.js";
 import { protect, authorize } from "../middleware/auth.js";
 import optionalAuth from "../middleware/optionalAuth.js";
 import validate from "../middleware/validate.js";
@@ -13,6 +14,7 @@ import {
   createResourceSchema,
   updateResourceSchema,
   listResourcesQuerySchema,
+  slotsQuerySchema,
   idParamSchema,
 } from "../validators/resourceValidators.js";
 
@@ -24,6 +26,13 @@ router.get(
   optionalAuth,
   validate(listResourcesQuerySchema, "query"),
   listResources
+);
+router.get(
+  "/:id/slots",
+  optionalAuth,
+  validate(idParamSchema, "params"),
+  validate(slotsQuerySchema, "query"),
+  getSlots
 );
 router.get(
   "/:id",

@@ -11,6 +11,7 @@ import MyBookingsPage from "./pages/MyBookingsPage";
 import AdminDashboardPage from "./pages/AdminDashboardPage";
 import AdminResourcesPage from "./pages/AdminResourcesPage";
 import AdminBookingsPage from "./pages/AdminBookingsPage";
+import AssistantPage from "./pages/AssistantPage";
 
 function NotFound() {
   return (
@@ -37,6 +38,7 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/bookings" element={<MyBookingsPage />} />
+          <Route path="/assistant" element={<AssistantPage />} />
         </Route>
 
         <Route element={<ProtectedRoute roles={["admin"]} />}>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
 import { AlertCircle, ArrowLeft, CheckCircle2, Loader2, MapPin, Users } from "lucide-react";
 import api, { getErrorMessage } from "../services/api";
+import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import {
   CATEGORY_LABELS,
@@ -24,10 +24,14 @@ export default function ResourceDetailPage() {
   const { id } = useParams();
   const { user } = useAuth();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
 
   const [resource, setResource] = useState(null);
   const [resourceError, setResourceError] = useState("");
-  const [date, setDate] = useState(todayString());
+    const [date, setDate] = useState(() => {
+    const fromLink = searchParams.get("date");
+    return fromLink && /^\d{4}-\d{2}-\d{2}$/.test(fromLink) ? fromLink : todayString();
+  });
   const [slotData, setSlotData] = useState({ slots: [], reason: "" });
   const [slotsLoading, setSlotsLoading] = useState(false);
   const [selection, setSelection] = useState(null); // { from, to } slot indexes

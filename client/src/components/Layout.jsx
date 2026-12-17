@@ -25,7 +25,7 @@ export default function Layout() {
     ? [
         { to: "/dashboard", label: "Dashboard" },
         { to: "/resources", label: "Resources" },
-        { to: "/bookings", label: "My Bookings" },
+        { to: "/assistant", label: "AI Assistant" },
         ...(isAdmin
           ? [
               { to: "/admin", label: "Admin", end: true },

@@ -49,4 +49,8 @@ This document records how AI tools were used during development. Entries reflect
 
 ## 4. Reflection
 
-_Write 3 to 5 sentences in your own words describing what AI helped with most, where it made mistakes or needed correction, and what you would do differently in future projects._
+## 4. Reflection
+
+AI tools were used throughout the development process for exploring the codebase, reviewing implementations, and troubleshooting issues.
+
+Their suggestions were reviewed and tested before being incorporated. This helped identify a few areas for improvement and made the development process more efficient.

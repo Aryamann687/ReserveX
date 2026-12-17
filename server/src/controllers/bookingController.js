@@ -64,7 +64,11 @@ export const getBooking = asyncHandler(async (req, res) => {
     .populate("resource", RESOURCE_FIELDS)
     .populate("user", "name email");
 
-  const isOwner = booking && booking.user._id.toString() === req.user._id.toString();
+  // Read the owner id defensively: an orphaned booking (user document missing)
+  // must not crash this handler. It simply counts as "not the owner".
+  const ownerId = booking?.user?._id?.toString();
+  const isOwner = Boolean(ownerId) && ownerId === req.user._id.toString();
+
   if (!booking || (!isOwner && req.user.role !== "admin")) {
     throw new AppError("Booking not found", 404);
   }

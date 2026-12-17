@@ -58,7 +58,9 @@ export const errorHandler = (err, _req, res, _next) => {
 
   const body = { success: false, message };
   if (details) body.details = details;
-  if (process.env.NODE_ENV !== "production" && statusCode >= 500) {
+
+  // Stack traces are opt-in: only when NODE_ENV is explicitly "development"
+  if (process.env.NODE_ENV === "development" && statusCode >= 500) {
     body.stack = err.stack;
   }
 

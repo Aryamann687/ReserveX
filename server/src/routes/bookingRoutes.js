@@ -7,6 +7,7 @@ import {
 } from "../controllers/bookingController.js";
 import { protect } from "../middleware/auth.js";
 import validate from "../middleware/validate.js";
+import { bookingLimiter } from "../middleware/rateLimiter.js";
 import {
   createBookingSchema,
   myBookingsQuerySchema,
@@ -17,7 +18,12 @@ const router = Router();
 
 router.use(protect);
 
-router.post("/", validate(createBookingSchema), createBookingHandler);
+router.post(
+  "/",
+  bookingLimiter,
+  validate(createBookingSchema),
+  createBookingHandler
+);
 router.get("/mine", validate(myBookingsQuerySchema, "query"), getMyBookings);
 router.get("/:id", validate(idParamSchema, "params"), getBooking);
 router.patch(

@@ -165,10 +165,6 @@ npm test
 
 Tests use a separate database named `reservex_test` on the same cluster (your real data is not touched, and the helper refuses to run against any other database name).
 
-## Screenshots
-
-_Add screenshots here:_ landing page, resource list, booking page, My Bookings, admin dashboard, AI assistant.
-
 ## Deployment
 
 - **Database:** MongoDB Atlas. Before going live, replace any "allow access from anywhere" rule with the host's IP addresses.
